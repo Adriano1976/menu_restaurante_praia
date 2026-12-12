@@ -68,7 +68,7 @@ test('arquivo de dados responde como JSON', async () => {
   assert.equal(resposta.status, 200);
   assert.match(resposta.headers.get('content-type') || '', /application\/json/);
   const dados = await resposta.json();
-  assert.equal(dados.itens.length, 16);
+  assert.ok(Array.isArray(dados.itens) && dados.itens.length > 0, 'o arquivo servido deveria ter itens');
   assert.equal(dados.restaurante.nome, 'Caribe Beach Bar');
 });
 

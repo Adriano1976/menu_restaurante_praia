@@ -82,6 +82,7 @@ export function validar(dados) {
       id: categoria.id.trim(),
       nome: categoria.nome.trim(),
       ordem: Number.isFinite(categoria.ordem) ? categoria.ordem : null,
+      nota: textoValido(categoria.nota) ? categoria.nota.trim() : null,
     });
   });
   categorias.sort(compararOrdem);
@@ -120,8 +121,23 @@ export function validar(dados) {
       descartes.push({ ...base, motivo: 'nome ausente' });
       return;
     }
-    if (typeof item.preco !== 'number' || !Number.isFinite(item.preco) || item.preco <= 0) {
-      descartes.push({ ...base, motivo: 'preço inválido' });
+    const precoUnico =
+      typeof item.preco === 'number' && Number.isFinite(item.preco) && item.preco > 0 ? item.preco : null;
+    const precos = Array.isArray(item.precos)
+      ? item.precos
+          .filter(
+            (variante) =>
+              variante &&
+              typeof variante === 'object' &&
+              textoValido(variante.rotulo) &&
+              typeof variante.valor === 'number' &&
+              Number.isFinite(variante.valor) &&
+              variante.valor > 0,
+          )
+          .map((variante) => ({ rotulo: variante.rotulo.trim(), valor: variante.valor }))
+      : [];
+    if (precoUnico === null && precos.length === 0) {
+      descartes.push({ ...base, motivo: item.preco === undefined ? 'preço ausente' : 'preço inválido' });
       return;
     }
     if (!textoValido(item.categoria)) {
@@ -137,7 +153,8 @@ export function validar(dados) {
       id: item.id.trim(),
       nome: item.nome.trim(),
       descricao: textoValido(item.descricao) ? item.descricao.trim() : '',
-      preco: item.preco,
+      preco: precoUnico,
+      precos,
       categoria: item.categoria,
       foto: textoValido(item.foto) ? item.foto.trim() : null,
       tags: Array.isArray(item.tags) ? item.tags.filter((tag) => typeof tag === 'string') : [],

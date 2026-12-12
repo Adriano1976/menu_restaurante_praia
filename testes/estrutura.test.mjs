@@ -34,7 +34,28 @@ test('cardapio.json é válido e todas as imagens existem em site', () => {
   for (const imagem of imagens) {
     assert.ok(fs.existsSync(path.join(site, imagem)), 'imagem ausente: ' + imagem);
   }
-  assert.equal(resultado.cardapio.itens.length, 16);
+  assert.equal(
+    resultado.cardapio.itens.length,
+    dados.itens.length,
+    'algum item do arquivo foi descartado na validação',
+  );
+  assert.ok(
+    resultado.cardapio.itens.some((item) => item.precos.length > 0),
+    'esperava ao menos um item com variantes de preço',
+  );
+});
+
+test('as categorias publicadas são as três do cardápio real', () => {
+  const dados = JSON.parse(fs.readFileSync(path.join(site, 'cardapio.json'), 'utf8'));
+  const resultado = validar(dados);
+  assert.deepEqual(
+    resultado.cardapio.categorias.map((c) => c.id),
+    ['petiscos', 'pratos', 'bebidas'],
+  );
+  for (const categoria of resultado.cardapio.categorias) {
+    const total = resultado.cardapio.itens.filter((i) => i.categoria === categoria.id).length;
+    assert.ok(total > 0, 'categoria vazia publicada: ' + categoria.id);
+  }
 });
 
 test('site/ não contém pasta de trabalho do Reversa', () => {

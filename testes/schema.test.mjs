@@ -65,6 +65,71 @@ test('mantém item sem tags e normaliza para lista vazia', () => {
   assert.deepEqual(resultado.cardapio.itens[0].tags, []);
 });
 
+test('normaliza item com variantes de preço e preço único nulo', () => {
+  const dados = cardapioBase();
+  delete dados.itens[0].preco;
+  dados.itens[0].precos = [
+    { rotulo: 'Copo', valor: 7 },
+    { rotulo: 'Jarra', valor: 15 },
+  ];
+  const resultado = validar(dados);
+  assert.equal(resultado.ok, true);
+  assert.equal(resultado.descartes.length, 0);
+  const item = resultado.cardapio.itens.find((i) => i.id === 'bolinho');
+  assert.equal(item.preco, null);
+  assert.deepEqual(item.precos, [
+    { rotulo: 'Copo', valor: 7 },
+    { rotulo: 'Jarra', valor: 15 },
+  ]);
+});
+
+test('aceita item com preço único e variantes ao mesmo tempo', () => {
+  const dados = cardapioBase();
+  dados.itens[0].precos = [{ rotulo: 'Copo', valor: 7 }];
+  const resultado = validar(dados);
+  const item = resultado.cardapio.itens.find((i) => i.id === 'bolinho');
+  assert.equal(item.preco, 32.9);
+  assert.equal(item.precos.length, 1);
+});
+
+test('descarta variante sem rótulo e variante com valor zero', () => {
+  const dados = cardapioBase();
+  delete dados.itens[0].preco;
+  dados.itens[0].precos = [
+    { valor: 7 },
+    { rotulo: 'Jarra', valor: 0 },
+    { rotulo: 'Copo', valor: 7 },
+  ];
+  const resultado = validar(dados);
+  const item = resultado.cardapio.itens.find((i) => i.id === 'bolinho');
+  assert.deepEqual(item.precos, [{ rotulo: 'Copo', valor: 7 }]);
+});
+
+test('preserva a nota da categoria e usa nulo quando ausente', () => {
+  const dados = cardapioBase();
+  dados.categorias.find((c) => c.id === 'petiscos').nota = '  Drink com gin fica R$ 5,00 a mais.  ';
+  const resultado = validar(dados);
+  const comNota = resultado.cardapio.categorias.find((c) => c.id === 'petiscos');
+  const semNota = resultado.cardapio.categorias.find((c) => c.id === 'pratos');
+  assert.equal(comNota.nota, 'Drink com gin fica R$ 5,00 a mais.');
+  assert.equal(semNota.nota, null);
+});
+
+test('descarta item sem preço nem variante válida', () => {
+  const dados = cardapioBase();
+  delete dados.itens[0].preco;
+  const resultado = validar(dados);
+  assert.equal(resultado.ok, true);
+  assert.equal(resultado.cardapio.itens.length, 1);
+  assert.equal(resultado.descartes[0].motivo, 'preço ausente');
+});
+
+test('aceita conteúdo antigo com preço único e normaliza variantes vazias', () => {
+  const resultado = validar(cardapioBase());
+  assert.equal(resultado.cardapio.itens[0].preco, 32.9);
+  assert.deepEqual(resultado.cardapio.itens[0].precos, []);
+});
+
 test('reporta banner sem texto alternativo', () => {
   const dados = cardapioBase();
   dados.banners[0].alt = '';

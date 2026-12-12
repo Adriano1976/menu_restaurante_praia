@@ -212,6 +212,35 @@ body.ficha-aberta {
   color: var(--destaque);
 }
 
+.item-precos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 6px;
+}
+
+.item-preco-variante {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 16px;
+}
+
+.item-preco-rotulo {
+  font-size: 16px;
+  color: var(--tinta-suave);
+}
+
+.ficha-precos {
+  margin-top: 10px;
+}
+
+.grupo-nota {
+  margin: -4px 0 12px;
+  font-size: 16px;
+  color: var(--tinta-suave);
+}
+
 .item-descricao {
   margin: 4px 0 0;
   font-size: 15px;

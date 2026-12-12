@@ -32,6 +32,17 @@ function montarFigura(item) {
   return figura;
 }
 
+function montarPrecos(precos) {
+  const lista = elemento('div', 'item-precos');
+  precos.forEach((variante) => {
+    const par = elemento('span', 'item-preco-variante');
+    par.appendChild(elemento('span', 'item-preco-rotulo', variante.rotulo));
+    par.appendChild(elemento('span', 'item-preco', formatarPreco(variante.valor)));
+    lista.appendChild(par);
+  });
+  return lista;
+}
+
 export function montarBanners(container, banners) {
   container.textContent = '';
   const lista = Array.isArray(banners) ? banners : [];
@@ -77,6 +88,7 @@ export function montarItens(container, cardapio, { aoAbrirItem } = {}) {
     secao.className = 'grupo';
     secao.id = `categoria-${categoria.id}`;
     secao.appendChild(elemento('h2', 'grupo-titulo', categoria.nome));
+    if (categoria.nota) secao.appendChild(elemento('p', 'grupo-nota', categoria.nota));
 
     itens.forEach((item) => {
       const cartao = elemento('button', 'item');
@@ -86,8 +98,11 @@ export function montarItens(container, cardapio, { aoAbrirItem } = {}) {
       const textos = elemento('div', 'item-textos');
       const linha = elemento('div', 'item-linha');
       linha.appendChild(elemento('span', 'item-nome', item.nome));
-      linha.appendChild(elemento('span', 'item-preco', formatarPreco(item.preco)));
+      if (item.precos.length === 0) {
+        linha.appendChild(elemento('span', 'item-preco', formatarPreco(item.preco)));
+      }
       textos.appendChild(linha);
+      if (item.precos.length > 0) textos.appendChild(montarPrecos(item.precos));
       if (item.descricao) textos.appendChild(elemento('p', 'item-descricao', item.descricao));
       cartao.appendChild(textos);
 
@@ -133,8 +148,15 @@ export function abrirFicha(item, { aoFechar } = {}) {
   conteudo.appendChild(montarFigura(item));
   const linha = elemento('div', 'ficha-linha');
   linha.appendChild(elemento('h2', 'ficha-nome', item.nome));
-  linha.appendChild(elemento('span', 'ficha-preco', formatarPreco(item.preco)));
+  if (item.precos.length === 0) {
+    linha.appendChild(elemento('span', 'ficha-preco', formatarPreco(item.preco)));
+  }
   conteudo.appendChild(linha);
+  if (item.precos.length > 0) {
+    const variantes = montarPrecos(item.precos);
+    variantes.className = 'item-precos ficha-precos';
+    conteudo.appendChild(variantes);
+  }
   if (item.descricao) conteudo.appendChild(elemento('p', 'ficha-descricao', item.descricao));
 
   sobreposicao.appendChild(barra);

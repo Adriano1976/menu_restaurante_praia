@@ -17,153 +17,373 @@
   "categorias": [
     { "id": "petiscos", "nome": "Petiscos", "ordem": 1 },
     { "id": "pratos", "nome": "Pratos", "ordem": 2 },
-    { "id": "bebidas", "nome": "Bebidas", "ordem": 3 },
-    { "id": "sobremesas", "nome": "Sobremesas", "ordem": 4 }
+    {
+      "id": "bebidas",
+      "nome": "Bebidas",
+      "ordem": 3,
+      "nota": "Drinks com gin ficam R$ 5,00 mais caros."
+    }
   ],
   "itens": [
+    { "id": "batata-frita-m", "nome": "Batata Frita M", "preco": 25, "categoria": "petiscos" },
+    { "id": "batata-frita-g", "nome": "Batata Frita G", "preco": 45, "categoria": "petiscos" },
+    { "id": "macaxeira-frita", "nome": "Macaxeira Frita", "preco": 25, "categoria": "petiscos" },
+    { "id": "anel-de-cebola", "nome": "Anel de Cebola 12 un", "preco": 20, "categoria": "petiscos" },
+    { "id": "empanado-de-frango", "nome": "Empanado de Frango 12 un", "preco": 20, "categoria": "petiscos" },
     {
-      "id": "bolinho-de-linguica",
-      "nome": "Bolinho de linguiça",
-      "descricao": "Seis unidades, massa leve e molho de pimenta da casa",
-      "preco": 32.9,
+      "id": "mine-salgado-coxinha-quibe",
+      "nome": "Mine Salgado Coxinha e Quibe 12 un",
+      "preco": 25,
       "categoria": "petiscos",
-      "foto": "imagens/pratos/bolinho-de-linguica.svg",
-      "tags": []
+      "foto": "imagens/pratos/bolinho-de-linguica.svg"
     },
     {
-      "id": "casquinha-de-siri",
-      "nome": "Casquinha de siri",
-      "descricao": "Siri desfiado gratinado na própria casca, com limão",
-      "preco": 38.5,
+      "id": "mine-salgado-de-camarao",
+      "nome": "Mine Salgado de Camarão",
+      "preco": 25,
       "categoria": "petiscos",
-      "foto": "imagens/pratos/casquinha-de-siri.svg",
-      "tags": []
+      "foto": "imagens/pratos/pastel-de-camarao.svg"
     },
+    { "id": "carne-do-sol-com-fritas", "nome": "Carne do Sol com Fritas", "preco": 90, "categoria": "petiscos" },
+    { "id": "calabresa-com-fritas", "nome": "Calabresa com Fritas", "preco": 50, "categoria": "petiscos" },
+    {
+      "id": "frango-a-passarinho",
+      "nome": "Frango a Passarinho com Farofa e Vinagrete",
+      "preco": 40,
+      "categoria": "petiscos"
+    },
+    {
+      "id": "coxinha-de-frango",
+      "nome": "Coxinha de Frango com Farofa e Vinagrete",
+      "preco": 40,
+      "categoria": "petiscos"
+    },
+    { "id": "paleta", "nome": "Paleta com Farofa e Vinagrete", "preco": 40, "categoria": "petiscos" },
+    { "id": "isca-de-frango", "nome": "Isca de Frango 400 g", "preco": 65, "categoria": "petiscos" },
     {
       "id": "isca-de-peixe",
-      "nome": "Isca de peixe",
-      "descricao": "Tirinhas de pescada empanadas, servidas com limão e molho tártaro",
-      "preco": 46,
+      "nome": "Isca de Peixe 400 g",
+      "preco": 80,
       "categoria": "petiscos",
-      "foto": "imagens/pratos/isca-de-peixe.svg",
-      "tags": []
+      "foto": "imagens/pratos/isca-de-peixe.svg"
     },
     {
-      "id": "pastel-de-camarao",
-      "nome": "Pastel de camarão",
-      "descricao": "Quatro pastéis recheados com camarão e queijo coalho",
-      "preco": 42,
-      "categoria": "petiscos",
-      "foto": "imagens/pratos/pastel-de-camarao.svg",
-      "tags": []
+      "id": "costelinha-de-porco",
+      "nome": "Costelinha de Porco com Farofa e Vinagrete 500 g",
+      "preco": 45,
+      "categoria": "petiscos"
     },
+    { "id": "codorna", "nome": "Codorna 2 un com Farofa e Vinagrete", "preco": 20, "categoria": "petiscos" },
+    { "id": "caranguejo", "nome": "Caranguejo 3 un", "preco": 29.9, "categoria": "petiscos" },
+    { "id": "pilombeta", "nome": "Pilombeta com Farofa e Vinagrete", "preco": 55, "categoria": "petiscos" },
+    { "id": "pescadinha", "nome": "Pescadinha com Farofa e Vinagrete", "preco": 45, "categoria": "petiscos" },
+    {
+      "id": "peixe-frito-posta-vermelha",
+      "nome": "Peixe Frito em Posta Vermelha com Farofa e Vinagrete",
+      "preco": 110,
+      "categoria": "petiscos",
+      "foto": "imagens/pratos/peixe-grelhado.svg"
+    },
+    {
+      "id": "peixe-frito-posta-robalo",
+      "nome": "Peixe Frito em Posta de Robalo com Farofa e Vinagrete",
+      "preco": 110,
+      "categoria": "petiscos",
+      "foto": "imagens/pratos/peixe-grelhado.svg"
+    },
+    {
+      "id": "peixe-frito-posta-tilapia",
+      "nome": "Peixe Frito em Posta de Tilápia ou Pescada Branca com Farofa e Vinagrete",
+      "preco": 90,
+      "categoria": "petiscos",
+      "foto": "imagens/pratos/peixe-grelhado.svg"
+    },
+    {
+      "id": "camarao-alho-e-oleo",
+      "nome": "Camarão no Alho e Óleo 400 g",
+      "preco": 80,
+      "categoria": "petiscos",
+      "foto": "imagens/pratos/camarao-na-moranga.svg"
+    },
+    {
+      "id": "camarao-empanado",
+      "nome": "Camarão Empanado 15 un com Molho Especial",
+      "preco": 100,
+      "categoria": "petiscos",
+      "foto": "imagens/pratos/camarao-na-moranga.svg"
+    },
+
     {
       "id": "moqueca-de-peixe",
-      "nome": "Moqueca de peixe",
-      "descricao": "Serve duas pessoas, com arroz de coco e pirão",
-      "preco": 98,
+      "nome": "Moqueca de Peixe",
+      "preco": 140,
       "categoria": "pratos",
       "foto": "imagens/pratos/moqueca-de-peixe.svg",
-      "tags": []
+      "descricao": "Serve 2 a 3 pessoas. Peixe à escolha: robalo ou pescada branca. Acompanha arroz, pirão e vinagrete."
     },
     {
-      "id": "peixe-grelhado",
-      "nome": "Peixe grelhado",
-      "descricao": "Filé do dia na brasa, com legumes e farofa de dendê",
-      "preco": 86,
+      "id": "moqueca-de-peixe-com-camarao",
+      "nome": "Moqueca de Peixe com Camarão",
+      "preco": 160,
       "categoria": "pratos",
-      "foto": "imagens/pratos/peixe-grelhado.svg",
-      "tags": []
+      "foto": "imagens/pratos/moqueca-de-peixe.svg",
+      "descricao": "Serve 2 a 3 pessoas. Acompanha arroz, pirão e vinagrete."
     },
     {
-      "id": "camarao-na-moranga",
-      "nome": "Camarão na moranga",
-      "descricao": "Serve duas pessoas, camarões no creme dentro da moranga",
-      "preco": 124,
+      "id": "moqueca-de-camarao",
+      "nome": "Moqueca de Camarão 400 g",
+      "preco": 140,
       "categoria": "pratos",
-      "foto": "imagens/pratos/camarao-na-moranga.svg",
-      "tags": []
+      "foto": "imagens/pratos/moqueca-de-peixe.svg",
+      "descricao": "Serve 2 a 3 pessoas. Acompanha arroz, pirão e vinagrete."
     },
     {
-      "id": "arroz-de-polvo",
-      "nome": "Arroz de polvo",
-      "descricao": "Arroz cremoso com polvo e pimentão, finalizado com coentro",
-      "preco": 112,
+      "id": "moqueca-de-mariscada",
+      "nome": "Moqueca de Mariscada",
+      "preco": 150,
       "categoria": "pratos",
-      "foto": "imagens/pratos/arroz-de-polvo.svg",
-      "tags": []
+      "foto": "imagens/pratos/moqueca-de-peixe.svg",
+      "descricao": "Serve 2 a 3 pessoas. Acompanha arroz, pirão e vinagrete."
     },
     {
-      "id": "agua-de-coco",
-      "nome": "Água de coco",
-      "descricao": "Coco verde servido na hora, 300 ml",
-      "preco": 12,
+      "id": "bobo-de-camarao",
+      "nome": "Bobó de Camarão",
+      "preco": 130,
+      "categoria": "pratos",
+      "descricao": "Serve 2 a 3 pessoas. Acompanha arroz, salada e batata frita."
+    },
+    {
+      "id": "fricasse-de-camarao",
+      "nome": "Fricassê de Camarão",
+      "preco": 150,
+      "categoria": "pratos",
+      "descricao": "Serve 2 a 3 pessoas. Acompanha arroz e salada."
+    },
+    {
+      "id": "fricasse-de-frango",
+      "nome": "Fricassê de Frango",
+      "preco": 130,
+      "categoria": "pratos",
+      "descricao": "Serve 2 a 3 pessoas. Acompanha arroz, salada e batata frita."
+    },
+    {
+      "id": "strogonoff-de-carne",
+      "nome": "Strogonoff de Carne",
+      "preco": 130,
+      "categoria": "pratos",
+      "descricao": "Serve 2 a 3 pessoas. Acompanha arroz, salada e batata frita."
+    },
+    {
+      "id": "strogonoff-de-frango",
+      "nome": "Strogonoff de Frango",
+      "preco": 120,
+      "categoria": "pratos",
+      "descricao": "Serve 2 a 3 pessoas. Acompanha arroz, salada e batata frita."
+    },
+    {
+      "id": "carne-do-sol",
+      "nome": "Carne do Sol",
+      "preco": 130,
+      "categoria": "pratos",
+      "descricao": "Serve 2 a 3 pessoas. Acompanha arroz, feijão tropeiro e batata."
+    },
+    {
+      "id": "parmigiana-de-carne",
+      "nome": "Parmigiana de Carne",
+      "preco": 130,
+      "categoria": "pratos",
+      "descricao": "Serve 2 a 3 pessoas. Acompanha arroz, batata frita e salada."
+    },
+    {
+      "id": "parmigiana-de-frango",
+      "nome": "Parmigiana de Frango",
+      "preco": 120,
+      "categoria": "pratos",
+      "descricao": "Serve 2 a 3 pessoas. Acompanha arroz, salada e batata."
+    },
+    {
+      "id": "feijoada",
+      "nome": "Feijoada",
+      "preco": 80,
+      "categoria": "pratos",
+      "descricao": "Serve 2 a 3 pessoas. Acompanha arroz, farofa e vinagrete."
+    },
+
+    {
+      "id": "suco-de-acerola",
+      "nome": "Suco de Acerola",
       "categoria": "bebidas",
-      "foto": "imagens/pratos/agua-de-coco.svg",
-      "tags": []
+      "precos": [
+        { "rotulo": "Copo", "valor": 7 },
+        { "rotulo": "Jarra", "valor": 15 }
+      ]
     },
     {
-      "id": "caipirinha",
-      "nome": "Caipirinha",
-      "descricao": "Limão, açúcar e cachaça artesanal, 300 ml",
-      "preco": 24,
+      "id": "suco-de-goiaba",
+      "nome": "Suco de Goiaba",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Copo", "valor": 7 },
+        { "rotulo": "Jarra", "valor": 15 }
+      ]
+    },
+    {
+      "id": "suco-de-umbu",
+      "nome": "Suco de Umbu",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Copo", "valor": 7 },
+        { "rotulo": "Jarra", "valor": 15 }
+      ]
+    },
+    {
+      "id": "suco-de-morango",
+      "nome": "Suco de Morango",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Copo", "valor": 8 },
+        { "rotulo": "Jarra", "valor": 18 }
+      ]
+    },
+    {
+      "id": "suco-de-mangaba",
+      "nome": "Suco de Mangaba",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Copo", "valor": 8 },
+        { "rotulo": "Jarra", "valor": 18 }
+      ]
+    },
+    {
+      "id": "suco-de-cacau",
+      "nome": "Suco de Cacau",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Copo", "valor": 8 },
+        { "rotulo": "Jarra", "valor": 18 }
+      ]
+    },
+    {
+      "id": "suco-de-abacaxi",
+      "nome": "Suco de Abacaxi",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Copo", "valor": 7 },
+        { "rotulo": "Jarra", "valor": 15 }
+      ]
+    },
+    {
+      "id": "suco-de-limao",
+      "nome": "Suco de Limão",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Copo", "valor": 8 },
+        { "rotulo": "Jarra", "valor": 18 }
+      ]
+    },
+    {
+      "id": "suco-de-laranja",
+      "nome": "Suco de Laranja",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Copo", "valor": 8 },
+        { "rotulo": "Jarra", "valor": 18 }
+      ]
+    },
+    {
+      "id": "suco-de-maracuja",
+      "nome": "Suco de Maracujá",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Copo", "valor": 10 },
+        { "rotulo": "Jarra", "valor": 20 }
+      ]
+    },
+    {
+      "id": "espanhola-de-abacaxi",
+      "nome": "Espanhola de Abacaxi",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Com álcool", "valor": 28 },
+        { "rotulo": "Sem álcool", "valor": 25 }
+      ]
+    },
+    {
+      "id": "coquetel-de-morango",
+      "nome": "Coquetel de Morango",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Com álcool", "valor": 30 },
+        { "rotulo": "Sem álcool", "valor": 25 }
+      ]
+    },
+    {
+      "id": "limonada-suica",
+      "nome": "Limonada Suíça de Limão",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Com álcool", "valor": 28 },
+        { "rotulo": "Sem álcool", "valor": 25 }
+      ]
+    },
+    {
+      "id": "batida-de-maracuja",
+      "nome": "Batida de Maracujá",
+      "categoria": "bebidas",
+      "precos": [
+        { "rotulo": "Com álcool", "valor": 28 },
+        { "rotulo": "Sem álcool", "valor": 25 }
+      ]
+    },
+    {
+      "id": "lagoa-azul",
+      "nome": "Lagoa Azul",
       "categoria": "bebidas",
       "foto": "imagens/pratos/caipirinha.svg",
-      "tags": []
+      "precos": [
+        { "rotulo": "Com vodca", "valor": 25 },
+        { "rotulo": "Sem álcool", "valor": 20 }
+      ]
     },
     {
-      "id": "suco-de-caju",
-      "nome": "Suco de caju",
-      "descricao": "Polpa natural batida na hora, 400 ml",
-      "preco": 14,
+      "id": "caipirinha-de-limao",
+      "nome": "Caipirinha de Limão",
       "categoria": "bebidas",
-      "foto": "imagens/pratos/suco-de-caju.svg",
-      "tags": []
+      "foto": "imagens/pratos/caipirinha.svg",
+      "precos": [
+        { "rotulo": "Com vodca", "valor": 25 },
+        { "rotulo": "Sem álcool", "valor": 20 }
+      ]
     },
     {
-      "id": "cerveja-artesanal",
-      "nome": "Cerveja artesanal",
-      "descricao": "Long neck gelada da cervejaria local, 355 ml",
-      "preco": 18,
+      "id": "caipirinha-de-morango",
+      "nome": "Caipirinha de Morango",
       "categoria": "bebidas",
-      "foto": "imagens/pratos/cerveja-artesanal.svg",
-      "tags": []
+      "foto": "imagens/pratos/caipirinha.svg",
+      "precos": [
+        { "rotulo": "Com vodca", "valor": 25 },
+        { "rotulo": "Sem álcool", "valor": 20 }
+      ]
     },
     {
-      "id": "cocada",
-      "nome": "Cocada",
-      "descricao": "Doce de coco queimado, servido morno",
-      "preco": 16,
-      "categoria": "sobremesas",
-      "foto": "imagens/pratos/cocada.svg",
-      "tags": []
+      "id": "caipirinha-de-kiwi",
+      "nome": "Caipirinha de Kiwi",
+      "categoria": "bebidas",
+      "foto": "imagens/pratos/caipirinha.svg",
+      "precos": [
+        { "rotulo": "Com vodca", "valor": 30 },
+        { "rotulo": "Sem álcool", "valor": 28 }
+      ]
     },
     {
-      "id": "pudim-de-leite",
-      "nome": "Pudim de leite",
-      "descricao": "Fatia generosa com calda de caramelo",
-      "preco": 14,
-      "categoria": "sobremesas",
-      "foto": "imagens/pratos/pudim-de-leite.svg",
-      "tags": []
-    },
-    {
-      "id": "sorvete-de-mangaba",
-      "nome": "Sorvete de mangaba",
-      "descricao": "Duas bolas com calda de fruta e castanha",
-      "preco": 18,
-      "categoria": "sobremesas",
-      "foto": "imagens/pratos/sorvete-de-mangaba.svg",
-      "tags": []
-    },
-    {
-      "id": "cartola",
-      "nome": "Cartola",
-      "descricao": "Banana grelhada com queijo, canela e açúcar",
-      "preco": 22,
-      "categoria": "sobremesas",
-      "foto": "imagens/pratos/cartola.svg",
-      "tags": []
+      "id": "caipirinha-de-maracuja",
+      "nome": "Caipirinha de Maracujá",
+      "categoria": "bebidas",
+      "foto": "imagens/pratos/caipirinha.svg",
+      "precos": [
+        { "rotulo": "Com vodca", "valor": 25 },
+        { "rotulo": "Sem álcool", "valor": 20 }
+      ]
     }
   ]
 }

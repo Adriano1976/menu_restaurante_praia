@@ -80,6 +80,43 @@ O horário é **texto livre**, separado por `·` quando tem mais de uma faixa, e
 
 Para deixar de exibir um dos dois, apague a linha inteira (com a vírgula). Para exibir de novo, escreva a linha de volta. Campo vazio é tratado como campo ausente, sem quebrar a página.
 
+### Bebidas com dois preços (copo e jarra, com e sem álcool)
+
+Alguns itens não têm `preco`, e sim uma lista `precos`, cada uma com `rotulo` e `valor`:
+
+```json
+{
+  "id": "suco-de-acerola",
+  "nome": "Suco de Acerola",
+  "categoria": "bebidas",
+  "precos": [
+    { "rotulo": "Copo", "valor": 7 },
+    { "rotulo": "Jarra", "valor": 15 }
+  ]
+}
+```
+
+Regras:
+
+- Cada variante precisa de **rótulo escrito** ("Copo", "Jarra", "Sem álcool"). Sem rótulo, a variante é ignorada.
+- O valor é número, com ponto decimal, sempre maior que zero.
+- Um item pode ter `preco` **ou** `precos`, nunca os dois vazios. Se não houver nenhum preço válido, o item desaparece do cardápio — e o teste de estrutura acusa.
+- Para acrescentar uma terceira opção, basta incluir outro objeto na lista.
+
+### Texto de observação numa categoria
+
+A observação que vale para a categoria inteira fica em `nota`, dentro da categoria:
+
+```json
+{ "id": "bebidas", "nome": "Bebidas", "ordem": 3, "nota": "Drinks com gin ficam R$ 5,00 mais caros." }
+```
+
+Ela aparece uma vez, abaixo do título da seção. Sem `nota`, nada é exibido.
+
+### Item sem foto
+
+O cardápio tem 17 ilustrações para 56 itens. Item sem `foto` continua aparecendo: no lugar da imagem, a página mostra um retângulo com o nome do prato. Para dar foto a um item, coloque o arquivo em `site/imagens/pratos/` e acrescente `"foto": "imagens/pratos/arquivo.svg"` — ou reaproveite uma ilustração já existente, apontando para o mesmo caminho.
+
 ### Se o cardápio não abrir
 
 O JSON provavelmente ficou com erro de sintaxe (vírgula sobrando, aspas faltando). A página mostra o cardápio anterior com o aviso "Cardápio em atualização" e o console indica a linha do erro. Corrija o arquivo e confirme o commit novo.
