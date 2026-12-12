@@ -1,0 +1,27 @@
+# Reversa workspace
+.agents/
+.reversa/
+_reversa_forward/
+_reversa_sdd/
+_reversa_docs/
+_reversa_bugs/
+_reversa_refactor/
+_reversa_n8n/
+
+# Dependencies and generated files
+node_modules/
+coverage/
+dist/
+build/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
