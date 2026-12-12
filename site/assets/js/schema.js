@@ -147,7 +147,11 @@ export function validar(dados) {
   return {
     ok: true,
     cardapio: {
-      restaurante: { nome: restaurante.nome.trim() },
+      restaurante: {
+        nome: restaurante.nome.trim(),
+        horario: textoValido(restaurante.horario) ? restaurante.horario.trim() : null,
+        endereco: textoValido(restaurante.endereco) ? restaurante.endereco.trim() : null,
+      },
       banners,
       categorias,
       itens,

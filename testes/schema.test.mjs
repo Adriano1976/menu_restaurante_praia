@@ -83,6 +83,46 @@ test('rejeita cardápio sem nome do restaurante', () => {
   assert.match(resultado.erro.mensagem, /nome do restaurante/);
 });
 
+test('preserva horário e endereço do restaurante na normalização', () => {
+  const dados = cardapioBase();
+  dados.restaurante.horario = '  Seg a Qui 12h a 22h  ';
+  dados.restaurante.endereco = '  Av. Beira-Mar, 1500, Praia do Forte  ';
+  const resultado = validar(dados);
+  assert.equal(resultado.ok, true);
+  assert.equal(resultado.cardapio.restaurante.nome, 'Caribe Beach Bar');
+  assert.equal(resultado.cardapio.restaurante.horario, 'Seg a Qui 12h a 22h');
+  assert.equal(resultado.cardapio.restaurante.endereco, 'Av. Beira-Mar, 1500, Praia do Forte');
+  assert.equal(resultado.descartes.length, 0);
+});
+
+test('normaliza campos ausentes do restaurante para nulo', () => {
+  const resultado = validar(cardapioBase());
+  assert.equal(resultado.ok, true);
+  assert.equal(resultado.cardapio.restaurante.horario, null);
+  assert.equal(resultado.cardapio.restaurante.endereco, null);
+});
+
+test('normaliza campos vazios do restaurante para nulo', () => {
+  const dados = cardapioBase();
+  dados.restaurante.horario = '   ';
+  dados.restaurante.endereco = '';
+  const resultado = validar(dados);
+  assert.equal(resultado.ok, true);
+  assert.equal(resultado.cardapio.restaurante.horario, null);
+  assert.equal(resultado.cardapio.restaurante.endereco, null);
+});
+
+test('descarta campo do restaurante com tipo errado sem rejeitar o cardápio', () => {
+  const dados = cardapioBase();
+  dados.restaurante.horario = 22;
+  dados.restaurante.endereco = { rua: 'Beira-Mar' };
+  const resultado = validar(dados);
+  assert.equal(resultado.ok, true);
+  assert.equal(resultado.cardapio.restaurante.horario, null);
+  assert.equal(resultado.cardapio.restaurante.endereco, null);
+  assert.equal(resultado.cardapio.itens.length, 2);
+});
+
 test('localiza a linha do erro de sintaxe', () => {
   const texto = '{\n  "restaurante": { "nome": "Coco" },\n  "banners": [],\n}';
   const resultado = validarTexto(texto);

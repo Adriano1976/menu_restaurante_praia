@@ -60,6 +60,26 @@ Só imprima o QR code depois de o endereço público estar definido e funcionand
 
 Formato esperado das fotos: 800 px de largura, proporção 4:3, até 120 KB.
 
+### Trocar o horário e o endereço
+
+Os dois campos ficam no bloco `restaurante`, no topo do `site/cardapio.json`:
+
+```json
+"restaurante": {
+  "nome": "Caribe Beach Bar",
+  "horario": "Seg a Qui 12h–22h · Sex a Dom 12h–23h",
+  "endereco": "Av. Beira-Mar, 1500 — Praia do Forte"
+}
+```
+
+1. Abra o arquivo `site/cardapio.json`.
+2. Troque o texto entre aspas de `horario` ou de `endereco`.
+3. Confirme o commit e confira no celular.
+
+O horário é **texto livre**, separado por `·` quando tem mais de uma faixa, e aparece exatamente como foi escrito. O sistema **não** calcula aberto ou fechado: quem edita é responsável por manter o horário atualizado, inclusive em feriado. O endereço é texto puro, sem link — não abre aplicativo de mapa.
+
+Para deixar de exibir um dos dois, apague a linha inteira (com a vírgula). Para exibir de novo, escreva a linha de volta. Campo vazio é tratado como campo ausente, sem quebrar a página.
+
 ### Se o cardápio não abrir
 
 O JSON provavelmente ficou com erro de sintaxe (vírgula sobrando, aspas faltando). A página mostra o cardápio anterior com o aviso "Cardápio em atualização" e o console indica a linha do erro. Corrija o arquivo e confirme o commit novo.

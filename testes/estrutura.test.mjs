@@ -50,3 +50,23 @@ test('netlify.toml publica site/ sem bloqueio por rota', () => {
   assert.match(toml, /max-age=31536000/, 'cache de imagem ausente');
   assert.match(toml, /max-age=60/, 'cache de HTML ausente');
 });
+
+test('conteúdo publicado informa horário e endereço do restaurante', () => {
+  const dados = JSON.parse(fs.readFileSync(path.join(site, 'cardapio.json'), 'utf8'));
+  const resultado = validar(dados);
+  assert.equal(resultado.ok, true);
+  const { horario, endereco } = resultado.cardapio.restaurante;
+  assert.ok(typeof horario === 'string' && horario.trim().length > 0, 'horário ausente no conteúdo publicado');
+  assert.ok(typeof endereco === 'string' && endereco.trim().length > 0, 'endereço ausente no conteúdo publicado');
+});
+
+test('site não cria link nem afirma estado de aberto ou fechado', () => {
+  const fontes = ['render.js', 'app.js'].map((nome) =>
+    fs.readFileSync(path.join(site, 'assets', 'js', nome), 'utf8'),
+  );
+  for (const fonte of fontes) {
+    assert.equal(/createElement\(\s*['"]a['"]\s*\)/.test(fonte), false, 'criação de link encontrada no site');
+    assert.equal(/toLocaleTimeString|toLocaleDateString|getHours\(|getDay\(/.test(fonte), false, 'cálculo de horário encontrado no site');
+    assert.equal(/aberto agora|fechado agora|está aberto|está fechado/i.test(fonte), false, 'afirmação de estado encontrada no site');
+  }
+});

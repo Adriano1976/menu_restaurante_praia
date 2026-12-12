@@ -104,6 +104,12 @@ export function montarItens(container, cardapio, { aoAbrirItem } = {}) {
 export function renderizar(refs, cardapio, { aoAbrirItem } = {}) {
   refs.cabecalho.textContent = '';
   refs.cabecalho.appendChild(elemento('h1', 'restaurante-nome', cardapio.restaurante.nome));
+  if (cardapio.restaurante.horario) {
+    refs.cabecalho.appendChild(elemento('p', 'restaurante-horario', cardapio.restaurante.horario));
+  }
+  if (cardapio.restaurante.endereco) {
+    refs.cabecalho.appendChild(elemento('p', 'restaurante-endereco', cardapio.restaurante.endereco));
+  }
   montarBanners(refs.banners, cardapio.banners);
   montarCategorias(refs.categorias, cardapio.categorias);
   montarItens(refs.lista, cardapio, { aoAbrirItem });

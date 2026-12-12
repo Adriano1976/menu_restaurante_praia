@@ -1,6 +1,8 @@
 {
   "restaurante": {
-    "nome": "Caribe Beach Bar"
+    "nome": "Caribe Beach Bar",
+    "horario": "Seg a Qui 12h–22h · Sex a Dom 12h–23h",
+    "endereco": "Av. Beira-Mar, 1500 — Praia do Forte"
   },
   "banners": [
     {

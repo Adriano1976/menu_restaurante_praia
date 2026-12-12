@@ -72,6 +72,8 @@ async function iniciar() {
     aoAbrirItem: (item) => abrirFicha(item),
   });
 
+  limparEstado();
+
   if (resultado.origem === 'cache' && resultado.aviso) {
     mostrarEstado(resultado.aviso, { tipo: 'aviso' });
   }
