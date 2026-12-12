@@ -20,11 +20,12 @@
     Cache-Control = "public, max-age=60, must-revalidate"
     Content-Type = "application/json; charset=utf-8"
 
-# Estilos e scripts podem ficar em cache por uma semana.
+# Estilos e scripts: revalidação curta. São arquivos de código, sem versão no nome,
+# então cache longo esconderia correções de quem já visitou o site.
 [[headers]]
   for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=60, must-revalidate"
 
 # Imagens: cache de um ano, conforme a spec de desempenho.
 [[headers]]
