@@ -1,0 +1,5 @@
+{
+  "type": "module",
+  "private": true,
+  "description": "Marcador de módulo ES para o Node tratar os arquivos desta pasta como módulos. O navegador ignora este arquivo."
+}

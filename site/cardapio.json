@@ -1,0 +1,167 @@
+{
+  "restaurante": {
+    "nome": "Caribe Beach Bar"
+  },
+  "banners": [
+    {
+      "imagem": "imagens/banners/abertura.svg",
+      "alt": "Mesas na areia ao fim da tarde, com o mar ao fundo"
+    },
+    {
+      "imagem": "imagens/banners/promo-do-dia.svg",
+      "alt": "Pratos do dia servidos com água de coco"
+    }
+  ],
+  "categorias": [
+    { "id": "petiscos", "nome": "Petiscos", "ordem": 1 },
+    { "id": "pratos", "nome": "Pratos", "ordem": 2 },
+    { "id": "bebidas", "nome": "Bebidas", "ordem": 3 },
+    { "id": "sobremesas", "nome": "Sobremesas", "ordem": 4 }
+  ],
+  "itens": [
+    {
+      "id": "bolinho-de-linguica",
+      "nome": "Bolinho de linguiça",
+      "descricao": "Seis unidades, massa leve e molho de pimenta da casa",
+      "preco": 32.9,
+      "categoria": "petiscos",
+      "foto": "imagens/pratos/bolinho-de-linguica.svg",
+      "tags": []
+    },
+    {
+      "id": "casquinha-de-siri",
+      "nome": "Casquinha de siri",
+      "descricao": "Siri desfiado gratinado na própria casca, com limão",
+      "preco": 38.5,
+      "categoria": "petiscos",
+      "foto": "imagens/pratos/casquinha-de-siri.svg",
+      "tags": []
+    },
+    {
+      "id": "isca-de-peixe",
+      "nome": "Isca de peixe",
+      "descricao": "Tirinhas de pescada empanadas, servidas com limão e molho tártaro",
+      "preco": 46,
+      "categoria": "petiscos",
+      "foto": "imagens/pratos/isca-de-peixe.svg",
+      "tags": []
+    },
+    {
+      "id": "pastel-de-camarao",
+      "nome": "Pastel de camarão",
+      "descricao": "Quatro pastéis recheados com camarão e queijo coalho",
+      "preco": 42,
+      "categoria": "petiscos",
+      "foto": "imagens/pratos/pastel-de-camarao.svg",
+      "tags": []
+    },
+    {
+      "id": "moqueca-de-peixe",
+      "nome": "Moqueca de peixe",
+      "descricao": "Serve duas pessoas, com arroz de coco e pirão",
+      "preco": 98,
+      "categoria": "pratos",
+      "foto": "imagens/pratos/moqueca-de-peixe.svg",
+      "tags": []
+    },
+    {
+      "id": "peixe-grelhado",
+      "nome": "Peixe grelhado",
+      "descricao": "Filé do dia na brasa, com legumes e farofa de dendê",
+      "preco": 86,
+      "categoria": "pratos",
+      "foto": "imagens/pratos/peixe-grelhado.svg",
+      "tags": []
+    },
+    {
+      "id": "camarao-na-moranga",
+      "nome": "Camarão na moranga",
+      "descricao": "Serve duas pessoas, camarões no creme dentro da moranga",
+      "preco": 124,
+      "categoria": "pratos",
+      "foto": "imagens/pratos/camarao-na-moranga.svg",
+      "tags": []
+    },
+    {
+      "id": "arroz-de-polvo",
+      "nome": "Arroz de polvo",
+      "descricao": "Arroz cremoso com polvo e pimentão, finalizado com coentro",
+      "preco": 112,
+      "categoria": "pratos",
+      "foto": "imagens/pratos/arroz-de-polvo.svg",
+      "tags": []
+    },
+    {
+      "id": "agua-de-coco",
+      "nome": "Água de coco",
+      "descricao": "Coco verde servido na hora, 300 ml",
+      "preco": 12,
+      "categoria": "bebidas",
+      "foto": "imagens/pratos/agua-de-coco.svg",
+      "tags": []
+    },
+    {
+      "id": "caipirinha",
+      "nome": "Caipirinha",
+      "descricao": "Limão, açúcar e cachaça artesanal, 300 ml",
+      "preco": 24,
+      "categoria": "bebidas",
+      "foto": "imagens/pratos/caipirinha.svg",
+      "tags": []
+    },
+    {
+      "id": "suco-de-caju",
+      "nome": "Suco de caju",
+      "descricao": "Polpa natural batida na hora, 400 ml",
+      "preco": 14,
+      "categoria": "bebidas",
+      "foto": "imagens/pratos/suco-de-caju.svg",
+      "tags": []
+    },
+    {
+      "id": "cerveja-artesanal",
+      "nome": "Cerveja artesanal",
+      "descricao": "Long neck gelada da cervejaria local, 355 ml",
+      "preco": 18,
+      "categoria": "bebidas",
+      "foto": "imagens/pratos/cerveja-artesanal.svg",
+      "tags": []
+    },
+    {
+      "id": "cocada",
+      "nome": "Cocada",
+      "descricao": "Doce de coco queimado, servido morno",
+      "preco": 16,
+      "categoria": "sobremesas",
+      "foto": "imagens/pratos/cocada.svg",
+      "tags": []
+    },
+    {
+      "id": "pudim-de-leite",
+      "nome": "Pudim de leite",
+      "descricao": "Fatia generosa com calda de caramelo",
+      "preco": 14,
+      "categoria": "sobremesas",
+      "foto": "imagens/pratos/pudim-de-leite.svg",
+      "tags": []
+    },
+    {
+      "id": "sorvete-de-mangaba",
+      "nome": "Sorvete de mangaba",
+      "descricao": "Duas bolas com calda de fruta e castanha",
+      "preco": 18,
+      "categoria": "sobremesas",
+      "foto": "imagens/pratos/sorvete-de-mangaba.svg",
+      "tags": []
+    },
+    {
+      "id": "cartola",
+      "nome": "Cartola",
+      "descricao": "Banana grelhada com queijo, canela e açúcar",
+      "preco": 22,
+      "categoria": "sobremesas",
+      "foto": "imagens/pratos/cartola.svg",
+      "tags": []
+    }
+  ]
+}
